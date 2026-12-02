@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-plaque: "Cinzel", "Noto Serif Tibetan", "Noto Sans Lepcha", "Noto Sans Devanagari", "Noto Sans Bengali", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Noto Serif Tibetan", "Noto Sans Lepcha", "Noto Sans Devanagari", "Noto Sans Bengali", Georgia, serif;
+  --font-serif: "Fraunces", "Noto Serif Tibetan", "Noto Sans Lepcha", "Noto Sans Devanagari", "Noto Sans Bengali", Georgia, Cambria, serif;
+  --font-prose: "Lora", "Noto Serif Tibetan", "Noto Sans Lepcha", "Noto Sans Devanagari", "Noto Sans Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Serif Tibetan", "Noto Sans Lepcha", "Noto Sans Devanagari", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="parchment"] {
+  --bg-canvas: #FBF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F3EFE6;
+  --bg-ink-panel: #1C1917;
+  --text-primary: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #78716C;
+  --border-hairline: #D6CEBE;
+  --border-subtle: #E7E1D5;
+  --accent-primary: #1E3A8A;
+  --accent-primary-hover: #172554;
+  --accent-primary-fg: #FFFFFF;
+  --accent-secondary: #9A3412;
+  --accent-gold: #D97706;
+  --paper-dot: rgba(120, 113, 108, 0.08);
+}
+
+[data-theme="heritage"] {
+  --bg-canvas: #F7F1E3;
+  --bg-surface: #FDF9F0;
+  --bg-muted: #ECE1CA;
+  --bg-ink-panel: #271713;
+  --text-primary: #291812;
+  --text-secondary: #53382D;
+  --text-muted: #7B5B4D;
+  --border-hairline: #D2C1A3;
+  --border-subtle: #E4D7BE;
+  --accent-primary: #7F1D1D;
+  --accent-primary-hover: #5C1414;
+  --accent-primary-fg: #FFFBF5;
+  --accent-secondary: #92400E;
+  --accent-gold: #D97706;
+  --paper-dot: rgba(127, 29, 29, 0.06);
+}
+
+[data-theme="mist"] {
+  --bg-canvas: #F2F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #E5ECF3;
+  --bg-ink-panel: #0F172A;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --border-hairline: #CBD5E1;
+  --border-subtle: #E2E8F0;
+  --accent-primary: #1D4ED8;
+  --accent-primary-hover: #1E40AF;
+  --accent-primary-fg: #FFFFFF;
+  --accent-secondary: #0F766E;
+  --accent-gold: #F59E0B;
+  --paper-dot: rgba(30, 58, 138, 0.05);
+}
+
+[data-theme="night"] {
+  --bg-canvas: #101318;
+  --bg-surface: #171C24;
+  --bg-muted: #1E242E;
+  --bg-ink-panel: #0A0C10;
+  --text-primary: #F5F2EB;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-hairline: #2C3442;
+  --border-subtle: #232A36;
+  --accent-primary: #D97706;
+  --accent-primary-hover: #B45309;
+  --accent-primary-fg: #111317;
+  --accent-secondary: #FBBF24;
+  --accent-gold: #F59E0B;
+  --paper-dot: rgba(245, 158, 11, 0.05);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(var(--paper-dot) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+.font-plaque {
+  font-family: var(--font-plaque);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-prose {
+  font-family: var(--font-prose);
+}
+
+.heritage-stripe {
+  background: linear-gradient(
+    90deg,
+    #1E3A8A 0%,
+    #1E3A8A 25%,
+    #9A3412 25%,
+    #9A3412 50%,
+    #D97706 50%,
+    #D97706 75%,
+    #14532D 75%,
+    #14532D 100%
+  );
+}
+
+.ornate-frame {
+  box-shadow: inset 0 0 0 4px var(--bg-surface), inset 0 0 0 5px var(--border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print,
+  header,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+}
